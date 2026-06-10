@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNest — Modern E-Commerce</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">Shop<span>Nest</span></a>
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products…" oninput="handleSearch(this.value)">
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showPage('wishlist')">♡ <span id="wishlistCount">0</span></button>
+      <button class="nav-btn primary" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">New Season, New Deals</p>
+      <h1>Shop Everything You Love</h1>
+      <p>Curated products across electronics, fashion, home & more — delivered fast.</p>
+      <button class="hero-cta" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">
+        Browse Products →
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="categories-wrap">
+      <div class="categories" id="categoryList"></div>
+    </div>
+
+    <div id="products-section">
+      <div class="section-header">
+        <span class="section-title" id="sectionTitle">All Products</span>
+        <span class="section-subtitle" id="productCount"></span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div id="page-wishlist" class="page">
+  <div class="container">
+    <div class="section-header" style="margin-top:32px">
+      <span class="section-title">My Wishlist</span>
+      <button class="nav-btn" onclick="showPage('home')" style="font-size:13px">← Back to Shop</button>
+    </div>
+    <div class="product-grid" id="wishlistGrid"></div>
+    <div id="wishlistEmpty" style="text-align:center;padding:60px 0;color:var(--mid);display:none">
+      <div style="font-size:48px;margin-bottom:12px">♡</div>
+      <p>Your wishlist is empty. Browse products to add items!</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="page-checkout" class="page">
+  <div class="checkout-wrap active">
+    <button class="nav-btn" onclick="showPage('home')" style="font-size:13px;margin-bottom:20px">← Continue Shopping</button>
+    <div class="checkout-title">Checkout</div>
+    <div class="checkout-grid">
+      <div>
+        <div class="form-section">
+          <div class="form-section-title">📦 Shipping Address</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" id="firstName" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" id="lastName" placeholder="Doe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Street Address</label>
+            <input class="form-input" type="text" id="address" placeholder="123 Main Street">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input class="form-input" type="text" id="city" placeholder="Chennai">
+            </div>
+            <div class="form-group">
+              <label class="form-label">PIN Code</label>
+              <input class="form-input" type="text" id="pin" placeholder="600001">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">💳 Payment Details</div>
+          <div class="form-group">
+            <label class="form-label">Card Number</label>
+            <input class="form-input" type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Expiry</label>
+              <input class="form-input" type="text" id="expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input class="form-input" type="text" id="cvv" placeholder="123" maxlength="3">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name on Card</label>
+            <input class="form-input" type="text" id="cardName" placeholder="John Doe">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="order-summary-card">
+          <div class="order-summary-title">Order Summary</div>
+          <div id="orderItemsList"></div>
+          <div style="margin-top:16px">
+            <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">₹0</span></div>
+            <div class="summary-row"><span>Shipping</span><span id="co-shipping">₹0</span></div>
+            <div class="summary-row total"><span>Total</span><span id="co-total">₹0</span></div>
+          </div>
+          <button class="place-order-btn" onclick="placeOrder()">Place Order 🎉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div id="page-success" class="page">
+  <div class="order-success active">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Order Placed!</div>
+    <p class="success-sub">Thank you for shopping with ShopNest.</p>
+    <p class="success-sub">A confirmation has been sent to your email.</p>
+    <div class="order-id" id="orderIdDisplay"></div>
+    <br>
+    <button class="continue-btn" onclick="showPage('home')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Your Cart</span>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-summary" id="cartSummary" style="display:none">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotalVal"></span></div>
+      <div class="summary-row"><span>Shipping</span><span id="shippingVal"></span></div>
+      <div class="summary-row total"><span>Total</span><span id="totalVal"></span></div>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="goToCheckout()" disabled>Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close-btn" onclick="closeModal()" style="position:sticky;top:16px;left:calc(100% - 48px)">✕</button>
+    <div class="modal-grid">
+      <div class="modal-img" id="modalImg"></div>
+      <div class="modal-body">
+        <div class="modal-category" id="modalCategory"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-rating" id="modalRating"></div>
+        <div class="modal-description" id="modalDesc"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-original" id="modalOriginal"></span>
+        </div>
+        <button class="modal-add-btn" id="modalAddBtn" onclick="addToCartFromModal()">Add to Cart</button>
+        <button class="nav-btn" id="modalWishBtn" onclick="toggleWishlistFromModal()" style="width:100%;justify-content:center">♡ Add to Wishlist</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<footer>
+  <strong>ShopNest</strong> — Your favourite online store.<br>
+  <span style="font-size:12px;margin-top:6px;display:block">© 2026 ShopNest. Built with ❤️</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
